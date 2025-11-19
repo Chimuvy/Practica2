@@ -1,0 +1,47 @@
+@model IEnumerable<Practica4_ChanganaAlexis.Models.Detalle_Ficha>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.mesAcademico)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Curso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ficha)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.mesAcademico)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Curso.nomCurso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ficha.NroFicha)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { item.CodCurso, item.NroFicha }) |
+                @Html.ActionLink("Details", "Details", new { item.CodCurso, item.NroFicha }) |
+                @Html.ActionLink("Delete", "Delete", new { item.CodCurso, item.NroFicha })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

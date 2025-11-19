@@ -1,0 +1,62 @@
+@model Practica4_ChanganaAlexis.Models.ConsultaCursosAlumnoViewModel
+
+@{
+    ViewData["Title"] = "Cursos por Alumno";
+}
+
+<h1>Cursos por Alumno</h1>
+
+<form asp-action="CursosPorAlumno" method="get">
+    <div class="form-group">
+        <label for="codAlumno">Código del Alumno:</label>
+        <input type="number" name="codAlumno" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+</form>
+
+@if (Model != null && Model.codAlumno != 0)
+{
+    <h2>Resultados</h2>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Nombre Alumno
+        </dt>
+        <dd class="col-sm-10">
+            @Model.nomAlumno
+        </dd>
+        <dt class="col-sm-2">
+            Carrera
+        </dt>
+        <dd class="col-sm-10">
+            @Model.nomCarrera
+        </dd>
+    </dl>
+
+    <h3>Cursos Matriculados</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Código del Curso
+                </th>
+                <th>
+                    Nombre del Curso
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var curso in Model.CursosMatriculados)
+            {
+                <tr>
+                    <td>
+                        @curso.CodCurso
+                    </td>
+                    <td>
+                        @curso.nomCurso
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

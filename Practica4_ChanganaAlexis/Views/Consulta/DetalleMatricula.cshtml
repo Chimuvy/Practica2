@@ -1,0 +1,50 @@
+@model IEnumerable<Practica4_ChanganaAlexis.Models.DetalleMatriculaViewModel>
+
+@{
+    ViewData["Title"] = "Detalle de Matrícula";
+}
+
+<h1>Detalle de Matrícula</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Código Alumno
+            </th>
+            <th>
+                Nombre Alumno
+            </th>
+            <th>
+                Código Carrera
+            </th>
+            <th>
+                Número de Ficha
+            </th>
+            <th>
+                Fecha de Matrícula
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.codAlumno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nomAlumno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.codCarrera)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NroFicha)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fecha)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

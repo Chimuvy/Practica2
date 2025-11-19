@@ -1,0 +1,36 @@
+@model Practica4_ChanganaAlexis.Models.Detalle_Ficha
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Detalle_Ficha</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.mesAcademico)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.mesAcademico)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Curso)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Curso.nomCurso)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Ficha)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ficha.NroFicha)
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Edit", "Edit", new { Model.CodCurso, Model.NroFicha }) |
+    <a asp-action="Index">Back to List</a>
+</div>
